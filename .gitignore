@@ -56,3 +56,7 @@ example
 
 # NativeWind / Tailwind cache
 .cache/
+_to_delete/
+
+# Supabase CLI (local)
+supabase/.temp/

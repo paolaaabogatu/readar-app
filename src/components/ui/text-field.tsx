@@ -1,6 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { forwardRef, useState, type ComponentRef } from 'react';
 import { Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { useThemeColors } from '@/theme/colors';
 
 import { Label } from './label';
 
@@ -24,6 +27,8 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
   { label, error, hint, secureToggle = false, className, onFocus, onBlur, editable = true, ...rest },
   ref,
 ) {
+  const c = useThemeColors();
+  const { t } = useTranslation();
   const [focused, setFocused] = useState<boolean>(false);
   const [hidden, setHidden] = useState<boolean>(true);
 
@@ -41,9 +46,9 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
           accessibilityHint={error ?? hint}
           editable={editable}
           secureTextEntry={secureToggle && hidden}
-          cursorColor="#2f5d93"
-          selectionColor="#2f5d93"
-          placeholderTextColor="#c2b9b0"
+          cursorColor={c.fold}
+          selectionColor={c.fold}
+          placeholderTextColor={c.inkWhisper}
           className="h-11 flex-1 font-sans-light text-[20px] text-ink"
           onFocus={(e) => {
             setFocused(true);
@@ -58,10 +63,10 @@ export const TextField = forwardRef<ComponentRef<typeof TextInput>, TextFieldPro
         {secureToggle && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={hidden ? 'Arată parola' : 'Ascunde parola'}
+            accessibilityLabel={hidden ? t('common.showPassword') : t('common.hidePassword')}
             className="h-12 w-12 items-center justify-center"
             onPress={() => setHidden((h) => !h)}>
-            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color="#0b2a52" />
+            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color={c.ink} />
           </Pressable>
         )}
       </View>

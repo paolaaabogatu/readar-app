@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { OnboardingScreen } from '@/components/onboarding';
 import { TextField } from '@/components/ui';
 import { useOnboarding } from '@/context/onboarding-context';
 
 export function WhatsYourNamePage() {
+  const { t } = useTranslation();
   const { name, update } = useOnboarding();
   const valid = name.trim().length > 0;
 
@@ -15,15 +17,15 @@ export function WhatsYourNamePage() {
       step={1}
       total={4}
       jp="なまえ"
-      kicker="Nume"
-      title="Cum te cheamă?"
-      helper="Așa o să te salutăm, în fiecare zi."
-      primary={{ label: 'Continuă', onPress: next, disabled: !valid }}>
+      kicker={t('onboarding.name.kicker')}
+      title={t('onboarding.name.title')}
+      helper={t('onboarding.name.helper')}
+      primary={{ label: t('common.continue'), onPress: next, disabled: !valid }}>
       <TextField
-        label="Prenumele tău"
+        label={t('common.firstNameLabel')}
         value={name}
         onChangeText={(text) => update({ name: text })}
-        placeholder="Ana"
+        placeholder={t('common.firstNamePlaceholder')}
         autoFocus
         autoCapitalize="words"
         autoComplete="given-name"

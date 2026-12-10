@@ -4,19 +4,23 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
-      // Culorile Readar din Figma (ghid de brand + Landing page)
+      // Culorile Readar din Figma, din variabilele din src/global.css (Washi ziua, Yoru noaptea)
       colors: {
-        ink: { DEFAULT: '#0b2a52', muted: '#55607a', whisper: '#c2b9b0' },
-        indigo: '#0b2a52',
-        fold: '#2f5d93',
-        sakura: '#f2b3bf',
-        momiji: { DEFAULT: '#d98484', ink: '#a3474d' },
-        matcha: '#bad9d0',
-        kinako: { DEFAULT: '#8c715a', ink: '#6b533e' },
-        paper: { DEFAULT: '#f4ede8', raised: '#fbf8f5' },
-        'on-brand': '#f4ede8',
-        line: '#e3dcd6',
-        mist: '#f2f2f2',
+        ink: {
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          muted: 'rgb(var(--ink-muted) / <alpha-value>)',
+          whisper: 'rgb(var(--ink-whisper) / <alpha-value>)',
+        },
+        indigo: 'rgb(var(--indigo) / <alpha-value>)',
+        fold: 'rgb(var(--fold) / <alpha-value>)',
+        sakura: 'rgb(var(--sakura) / <alpha-value>)',
+        momiji: { DEFAULT: 'rgb(var(--momiji) / <alpha-value>)', ink: 'rgb(var(--momiji-ink) / <alpha-value>)' },
+        matcha: 'rgb(var(--matcha) / <alpha-value>)',
+        kinako: { DEFAULT: 'rgb(var(--kinako) / <alpha-value>)', ink: 'rgb(var(--kinako-ink) / <alpha-value>)' },
+        paper: { DEFAULT: 'rgb(var(--paper) / <alpha-value>)', raised: 'rgb(var(--paper-raised) / <alpha-value>)' },
+        'on-brand': 'rgb(var(--on-brand) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        mist: 'rgb(var(--mist) / <alpha-value>)',
       },
       // Fiecare greutate e o familie separată în React Native
       fontFamily: {

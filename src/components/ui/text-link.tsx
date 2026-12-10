@@ -16,5 +16,12 @@ const TONES: Record<Tone, string> = {
 
 /** Link în text („Nu ai cont? Creează unul”). Se poate pune și în interiorul altui Text. */
 export function TextLink({ tone = 'fold', className, ...rest }: TextLinkProps) {
-  return <Text accessibilityRole="link" suppressHighlighting className={`text-caption ${TONES[tone]} ${className ?? ''}`} {...rest} />;
+  return (
+    <Text
+      accessibilityRole="link"
+      suppressHighlighting
+      className={`text-caption ${TONES[tone]} ${className ?? ''}`}
+      {...rest}
+    />
+  );
 }

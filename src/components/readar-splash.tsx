@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Splash-ul animat Readar: aceeași animație ca preloader-ul de pe readar-site.
@@ -59,6 +60,7 @@ function Petal({ index, size }: { index: number; size: { width: number; height: 
 }
 
 export function ReadarSplash() {
+  const { t } = useTranslation();
   const { width: screenW, height: screenH } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
@@ -91,9 +93,12 @@ export function ReadarSplash() {
       jp.value = 1;
       loading.value = 1;
       fill.value = 1;
-      exit.value = withDelay(600, withTiming(0, { duration: 300 }, (done) => {
-        if (done) scheduleOnRN(finish);
-      }));
+      exit.value = withDelay(
+        600,
+        withTiming(0, { duration: 300 }, (done) => {
+          if (done) scheduleOnRN(finish);
+        }),
+      );
       return;
     }
 
@@ -143,8 +148,7 @@ export function ReadarSplash() {
             {[0, 1, 2, 3, 4].map((i) => (
               <Petal key={i} index={i} size={{ width: markW, height: markH }} />
             ))}
-            <Animated.View
-              style={[StyleSheet.absoluteFill, { transformOrigin: foldOrigin }, foldStyle]}>
+            <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: foldOrigin }, foldStyle]}>
               <Svg width={markW} height={markH} viewBox={VIEW_BOX}>
                 <Path d={FOLD_PATH} fill={FOLD} />
               </Svg>
@@ -176,7 +180,7 @@ export function ReadarSplash() {
         <View style={[styles.track, { width: progressW }]}>
           <Animated.View style={[styles.fill, fillStyle]} />
         </View>
-        <Text style={styles.loadingText}>Se pregătește raftul tău</Text>
+        <Text style={styles.loadingText}>{t('splash.loading')}</Text>
       </Animated.View>
     </Animated.View>
   );

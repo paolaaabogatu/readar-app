@@ -38,6 +38,28 @@
             "image": "./assets/images/splash-blank.png"
           }
         }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1006655975730-8f3koe8eglc9g9ma1r83hd8pre4qni34"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Readar folosește camera ca să fotografiezi o pagină sau o copertă și să găsim cartea.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Readar folosește pozele alese de tine ca să găsească cartea dintr-o pagină fotografiată.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

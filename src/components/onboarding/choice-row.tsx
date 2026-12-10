@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View, type PressableProps } from 'react-native';
 
 import { Radio } from '@/components/ui/radio';
+import { useThemeColors } from '@/theme/colors';
 
 type Props = Omit<PressableProps, 'children'> & {
   /** Numărul din stânga: 1 → „01”. */
@@ -16,6 +17,7 @@ type Props = Omit<PressableProps, 'children'> & {
 
 /** Rândul de alegere din v8 („01 · Cu emailul · Îți alegi o parolă · ◯”). */
 export function ChoiceRow({ index, title, subtitle, icon, selected = false, first = false, ...rest }: Props) {
+  const c = useThemeColors();
   return (
     <Pressable
       accessibilityRole="radio"
@@ -30,7 +32,7 @@ export function ChoiceRow({ index, title, subtitle, icon, selected = false, firs
           </Text>
           {icon && (
             <View className="w-9">
-              <Ionicons name={icon} size={20} color="#0b2a52" />
+              <Ionicons name={icon} size={20} color={c.ink} />
             </View>
           )}
           <View className="flex-1">

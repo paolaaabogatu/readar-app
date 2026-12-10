@@ -1,6 +1,8 @@
 import { ActivityIndicator, Pressable, Text, View, type PressableProps } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { useThemeColors, type ThemeColors } from '@/theme/colors';
+
 /**
  * Variantele din Figma (Design System → „Button — variant × state”):
  * - primary:   pastilă indigo; apăsat → albastru Ori
@@ -27,37 +29,30 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   className?: string;
 };
 
-type Look = { box: string; text: string; icon: string };
+// icon = numele culorii din tema curentă (src/theme/colors.ts), ca să meargă și ziua, și noaptea
+type Look = { box: string; text: string; icon: keyof ThemeColors };
 
-const COLORS = {
-  indigo: '#0b2a52',
-  ori: '#2f5d93',
-  paper: '#f4ede8',
-  momijiInk: '#a3474d',
-  momijiDark: '#87363c',
-};
-
-// Aspectul fiecărei variante: [normal, apăsat]
+// Aspectul fiecărei variante: [normal, apăsat]. Primary = cerneală pe hârtie: indigo ziua, crem noaptea (Yoru).
 const LOOKS: Record<ButtonVariant, [Look, Look]> = {
   primary: [
-    { box: 'bg-indigo', text: 'text-on-brand', icon: COLORS.paper },
-    { box: 'bg-fold', text: 'text-on-brand', icon: COLORS.paper },
+    { box: 'bg-ink', text: 'text-paper', icon: 'paper' },
+    { box: 'bg-fold', text: 'text-paper', icon: 'paper' },
   ],
   secondary: [
-    { box: 'border border-ink bg-transparent', text: 'text-ink', icon: COLORS.indigo },
-    { box: 'border border-ink bg-indigo', text: 'text-on-brand', icon: COLORS.paper },
+    { box: 'border border-ink bg-transparent', text: 'text-ink', icon: 'ink' },
+    { box: 'border border-ink bg-ink', text: 'text-paper', icon: 'paper' },
   ],
   link: [
-    { box: 'bg-transparent', text: 'text-ink', icon: COLORS.indigo },
-    { box: 'bg-transparent', text: 'text-ink underline', icon: COLORS.indigo },
+    { box: 'bg-transparent', text: 'text-ink', icon: 'ink' },
+    { box: 'bg-transparent', text: 'text-ink underline', icon: 'ink' },
   ],
   danger: [
-    { box: 'bg-momiji-ink', text: 'text-on-brand', icon: COLORS.paper },
-    { box: 'bg-[#87363c]', text: 'text-on-brand', icon: COLORS.paper },
+    { box: 'bg-momiji-ink', text: 'text-paper', icon: 'paper' },
+    { box: 'bg-momiji-ink/80', text: 'text-paper', icon: 'paper' },
   ],
   inverse: [
-    { box: 'bg-paper', text: 'text-ink', icon: COLORS.indigo },
-    { box: 'bg-sakura', text: 'text-ink', icon: COLORS.indigo },
+    { box: 'bg-paper', text: 'text-ink', icon: 'ink' },
+    { box: 'bg-sakura', text: 'text-indigo', icon: 'indigo' },
   ],
 };
 
@@ -89,6 +84,7 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
+  const c = useThemeColors();
   const isLink = variant === 'link';
   const blocked = !!disabled || loading;
   const [normal] = LOOKS[variant];
@@ -112,16 +108,16 @@ export function Button({
         return (
           <View
             className={`flex-row items-center gap-2 ${shape} ${look.box} ${blocked ? 'opacity-40' : ''} ${className ?? ''}`}>
-            {loading && !arrowCircle && <ActivityIndicator size="small" color={look.icon} />}
+            {loading && !arrowCircle && <ActivityIndicator size="small" color={c[look.icon]} />}
             <Text className={`font-sans-medium text-[15px] tracking-[0.3px] ${look.text}`}>{label}</Text>
-            {arrow && !arrowCircle && !loading && <Arrow color={look.icon} />}
+            {arrow && !arrowCircle && !loading && <Arrow color={c[look.icon]} />}
             {arrowCircle && size === 'lg' && (
               <View
-                className={`h-10 w-10 items-center justify-center rounded-full ${variant === 'inverse' ? 'bg-indigo' : 'bg-paper'}`}>
+                className={`h-10 w-10 items-center justify-center rounded-full ${variant === 'inverse' ? 'bg-ink' : 'bg-paper'}`}>
                 {loading ? (
-                  <ActivityIndicator size="small" color={variant === 'inverse' ? COLORS.paper : COLORS.indigo} />
+                  <ActivityIndicator size="small" color={variant === 'inverse' ? c.paper : c.ink} />
                 ) : (
-                  <Arrow color={variant === 'inverse' ? COLORS.paper : COLORS.indigo} />
+                  <Arrow color={variant === 'inverse' ? c.paper : c.ink} />
                 )}
               </View>
             )}

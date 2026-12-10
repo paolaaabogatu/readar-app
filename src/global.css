@@ -2,12 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Culorile Readar (Design System → 01 · Colour), ca „R G B” pentru Tailwind.
+   Washi = zi; Yoru = noapte, aplicat automat după setarea telefonului.
+   Aceleași valori în JS: src/theme/colors.ts */
+:root {
+  --paper: 244 237 232;
+  --paper-raised: 251 248 245;
+  --mist: 242 242 242;
+  --line: 227 220 214;
+  --ink: 11 42 82;
+  --ink-muted: 85 96 122;
+  --ink-whisper: 194 185 176;
+  --indigo: 11 42 82;
+  --fold: 47 93 147;
+  --on-brand: 244 237 232;
+  --sakura: 242 179 191;
+  --momiji: 217 132 132;
+  --momiji-ink: 163 71 77;
+  --matcha: 186 217 208;
+  --kinako: 140 113 90;
+  --kinako-ink: 107 83 62;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 13 24 40;
+    --paper-raised: 20 36 61;
+    --mist: 27 45 74;
+    --line: 42 61 94;
+    --ink: 244 237 232;
+    --ink-muted: 169 180 200;
+    --ink-whisper: 60 78 108;
+    --indigo: 143 176 221;
+    --fold: 110 149 204;
+    --on-brand: 13 24 40;
+    --sakura: 242 179 191;
+    --momiji: 227 154 154;
+    --momiji-ink: 242 179 191;
+    --matcha: 186 217 208;
+    --kinako: 196 169 143;
+    --kinako-ink: 217 194 171;
+  }
+}
+
 :root {
   --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol,
+    Noto Color Emoji;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }

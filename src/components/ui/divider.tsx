@@ -32,10 +32,7 @@ export function Divider({ label, tone = 'subtle', vertical = false, width, class
     );
 
   return (
-    <View
-      accessible
-      accessibilityLabel={label}
-      className={`flex-row items-center gap-3.5 ${className ?? ''}`}>
+    <View accessible accessibilityLabel={label} className={`flex-row items-center gap-3.5 ${className ?? ''}`}>
       <View className={`flex-1 ${t.color}`} style={{ height: t.size }} />
       <Text className="font-sans text-caption text-ink-muted">{label}</Text>
       <View className={`flex-1 ${t.color}`} style={{ height: t.size }} />

@@ -1,5 +1,7 @@
 import Svg, { Path } from 'react-native-svg';
 
+import { useThemeColors } from '@/theme/colors';
+
 const PETAL = 'M0-4C-9-19-20-34-20-54V-85H20V-54C20-34 9-19 0-4Z';
 
 type Props = {
@@ -9,7 +11,11 @@ type Props = {
 };
 
 /** Simbolul Readar: floarea sakura cu colțul paginii îndoit. */
-export function ReadarMark({ size = 64, color = '#0b2a52', foldColor = '#d98484' }: Props) {
+export function ReadarMark({ size = 64, color: colorProp, foldColor: foldProp }: Props) {
+  // Implicit: cerneală + colțul momiji din tema curentă (indigo ziua, crem noaptea)
+  const c = useThemeColors();
+  const color = colorProp ?? c.ink;
+  const foldColor = foldProp ?? c.momiji;
   return (
     <Svg width={size} height={(size * 172) / 180} viewBox="-90 -88 180 172">
       <Path d="M0-4C-9-19-20-34-20-54V-85H6L20-71V-54C20-34 9-19 0-4Z" fill={color} />

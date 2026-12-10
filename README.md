@@ -59,40 +59,108 @@ export default function Home() {
 
 Se încarcă o singură dată, pentru toată aplicația, în `src/app/_layout.tsx`.
 
-| Clasă | Font | Folosire |
-| --- | --- | --- |
-| `font-display` | EB Garamond Regular | titluri |
-| `font-display-italic` | EB Garamond Italic | titluri, accente |
-| `font-display-semibold` | EB Garamond SemiBold | titluri, logo |
-| `font-sans` | Inter Regular | text (implicit) |
-| `font-sans-medium` | Inter Medium | butoane, etichete |
-| `font-sans-semibold` | Inter SemiBold | text accentuat |
-| `font-jp` | Noto Serif JP Medium | accente japoneze |
+| Clasă                   | Font                 | Folosire          |
+| ----------------------- | -------------------- | ----------------- |
+| `font-display`          | EB Garamond Regular  | titluri           |
+| `font-display-italic`   | EB Garamond Italic   | titluri, accente  |
+| `font-display-semibold` | EB Garamond SemiBold | titluri, logo     |
+| `font-sans`             | Inter Regular        | text (implicit)   |
+| `font-sans-medium`      | Inter Medium         | butoane, etichete |
+| `font-sans-semibold`    | Inter SemiBold       | text accentuat    |
+| `font-jp`               | Noto Serif JP Medium | accente japoneze  |
 
 În design sunt Adobe Garamond Pro, Acumin Pro și Source Han Serif JP. Primele două nu se pot pune într-o aplicație, așa că folosim echivalente gratuite. Noto Serif JP e același font ca Source Han Serif JP.
 
 ### Culori
 
-| Clasă | Culoare | Folosire |
-| --- | --- | --- |
-| `ink` / `indigo` | `#0b2a52` | text, culoarea principală |
-| `ink-muted` | `#55607a` | text secundar |
-| `ink-whisper` | `#c2b9b0` | text foarte discret |
-| `fold` | `#2f5d93` | colțul îndoit, hover |
-| `sakura` | `#f2b3bf` | accente, linii |
-| `momiji` / `momiji-ink` | `#d98484` / `#a3474d` | butoane, semn de carte |
-| `matcha` | `#bad9d0` | succes, calm |
-| `kinako` / `kinako-ink` | `#8c715a` / `#6b533e` | detalii premium |
-| `paper` / `paper-raised` | `#f4ede8` / `#fbf8f5` | fundaluri |
-| `on-brand` | `#f4ede8` | text pe fundal indigo |
-| `line` | `#e3dcd6` | separatoare |
-| `mist` | `#f2f2f2` | fundaluri UI |
+| Clasă                    | Culoare               | Folosire                  |
+| ------------------------ | --------------------- | ------------------------- |
+| `ink` / `indigo`         | `#0b2a52`             | text, culoarea principală |
+| `ink-muted`              | `#55607a`             | text secundar             |
+| `ink-whisper`            | `#c2b9b0`             | text foarte discret       |
+| `fold`                   | `#2f5d93`             | colțul îndoit, hover      |
+| `sakura`                 | `#f2b3bf`             | accente, linii            |
+| `momiji` / `momiji-ink`  | `#d98484` / `#a3474d` | butoane, semn de carte    |
+| `matcha`                 | `#bad9d0`             | succes, calm              |
+| `kinako` / `kinako-ink`  | `#8c715a` / `#6b533e` | detalii premium           |
+| `paper` / `paper-raised` | `#f4ede8` / `#fbf8f5` | fundaluri                 |
+| `on-brand`               | `#f4ede8`             | text pe fundal indigo     |
+| `line`                   | `#e3dcd6`             | separatoare               |
+| `mist`                   | `#f2f2f2`             | fundaluri UI              |
 
 Se folosesc cu orice prefix Tailwind: `bg-sakura`, `text-momiji-ink`, `border-line`.
 
 ### Mărimi de text
 
 `text-body` (16/25.6), `text-body-lg` (17/27.2), `text-caption` (13), `text-label` (12, spațiere 1.92), `text-h3` (28), `text-h2` (44), `text-h1` (56). Colțurile cardurilor: `rounded-card` (28px).
+
+### Mod întunecat (Yoru)
+
+Aplicația urmează setarea telefonului: **Washi** ziua, **Yoru** noaptea (culorile din Figma → Design System → 01 · Colour).
+
+- Clasele Tailwind (`bg-paper`, `text-ink`, `border-line`…) citesc variabile din `src/global.css`, care se schimbă singure pe modul întunecat. Nu e nevoie de `dark:` în componente.
+- Culori în JS (SVG, iconițe, cursor): `useThemeColors()` din `src/theme/colors.ts`.
+
+```tsx
+import { useThemeColors } from '@/theme/colors';
+
+const c = useThemeColors();
+<Ionicons name="mail-outline" color={c.ink} />
+```
+
+- Nu scrie culori hex direct în componente; folosește clasele sau `useThemeColors()`.
+- Butonul principal e „cerneală pe hârtie”: indigo ziua, crem noaptea (ca în v8 / 01 Salut — Yoru).
+- Ecranul de bun venit noaptea: panoul de washi luminat în locul pozei, cu „あかり — LUMINĂ DE SEARĂ”.
+- **Test în simulator:** **⌘ ⇧ A** (Features → Toggle Appearance) comută între zi și noapte (cu fereastra Simulatorului activă). Sau din terminal:
+
+```bash
+xcrun simctl ui booted appearance dark    # noapte (Yoru)
+xcrun simctl ui booted appearance light   # zi (Washi)
+xcrun simctl ui booted appearance         # arată ce mod e acum
+```
+
+- Din Setările simulatorului: **Settings → Display & Brightness → Dark**.
+- După schimbări în `global.css` sau `tailwind.config.js`, repornește Metro cu cache golit: `npx expo start -c` (apoi `i`).
+
+### Limbi (i18n)
+
+Aplicația e în **română** și **engleză**, cu `i18next` + `react-i18next`.
+
+- Textele: `src/i18n/ro.ts` (limba de bază) și `src/i18n/en.ts` (aceleași chei; TypeScript arată dacă lipsește vreuna).
+- La prima pornire: limba telefonului (engleză dacă telefonul e pe engleză, altfel română).
+- **Cont → Limbă** schimbă limba imediat; alegerea se ține minte pe telefon (AsyncStorage, cheia `readar.language`).
+- Textele japoneze decorative (kana) și citatele din cărți rămân la fel în toate limbile.
+
+```tsx
+import { useTranslation } from 'react-i18next';
+
+const { t } = useTranslation();
+<H2>{t('home.bookOfDay')}</H2>
+<Text>{t('onboarding.done.title', { name: 'Ana' })}</Text>
+```
+
+- Nu scrie texte direct în componente; adaugă cheia în `ro.ts` și `en.ts`.
+- Limbă nouă: un fișier ca `en.ts` + o intrare în `LANGUAGES` din `src/i18n/index.ts`.
+
+## Formatare (Prettier)
+
+Codul se formatează cu **Prettier**, cu aceleași reguli peste tot: ghilimele simple, `;` la final, rânduri de maximum 120 de caractere, virgulă după ultimul element, `>` din JSX pe același rând. Clasele Tailwind (`className`) se ordonează automat (pluginul `prettier-plugin-tailwindcss`).
+
+- Regulile: `.prettierrc.json`
+- Ce nu se formatează: `.prettierignore` (`ios/`, `android/`, `node_modules/`, șabloanele de email etc.)
+
+```bash
+npm run format         # formatează toate fișierele
+npm run format:check   # doar verifică, nu schimbă nimic
+npx prettier --write src/pages/auth/welcome-back-page.tsx   # un singur fișier
+```
+
+**În WebStorm (format la salvare):**
+
+1. **Settings → Languages & Frameworks → JavaScript → Prettier**
+2. **Automatic Prettier configuration** (folosește `.prettierrc.json` din proiect)
+3. Bifează **Run on save**
+4. Formatare manuală oricând: **⌥ ⇧ ⌘ P** (Reformat with Prettier)
 
 ## Pornire în simulator
 
@@ -103,12 +171,12 @@ npx expo start -c    # -c golește cache-ul (necesar după schimbări la Tailwin
 
 În terminal, după ce apare codul QR:
 
-| Tastă | Ce face |
-| --- | --- |
-| `i` | deschide simulatorul iOS |
-| `a` | deschide emulatorul Android |
-| `r` | reîncarcă aplicația |
-| `j` | deschide debugger-ul |
+| Tastă | Ce face                     |
+| ----- | --------------------------- |
+| `i`   | deschide simulatorul iOS    |
+| `a`   | deschide emulatorul Android |
+| `r`   | reîncarcă aplicația         |
+| `j`   | deschide debugger-ul        |
 
 Varianta scurtă: `npm run ios`.
 
@@ -137,13 +205,13 @@ Construiește aplicația cu Xcode și o instalează în simulator, cu iconul și
 
 Log-ul complet al ultimului build e în `.expo/xcodebuild.log`.
 
-| Eroare | Cauză | Soluție |
-| --- | --- | --- |
-| `xcodebuild exited with error code 65` și `unknown warning group` sau `risks causing data races` în `ExpoModulesJSI` | Xcode e prea vechi pentru Expo SDK 58 (cere Xcode 26.4+) | Actualizează Xcode din App Store |
-| `You have not agreed to the Xcode license agreements` | Licența noului Xcode nu e acceptată | `sudo xcodebuild -license accept` |
-| `xcrun is not configured correctly` sau `Unable to run simctl` | Xcode nu e setat ca implicit sau nu și-a instalat componentele | `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` și `sudo xcodebuild -runFirstLaunch` |
-| Simulatorul nu pornește | Lipsește simulatorul iOS pentru noul Xcode | `xcodebuild -downloadPlatform iOS` sau **Xcode → Settings → Components** |
-| `pod install` eșuează | Pod-urile nu mai corespund cu pachetele | `cd ios && pod install --repo-update && cd ..` |
+| Eroare                                                                                                               | Cauză                                                          | Soluție                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `xcodebuild exited with error code 65` și `unknown warning group` sau `risks causing data races` în `ExpoModulesJSI` | Xcode e prea vechi pentru Expo SDK 58 (cere Xcode 26.4+)       | Actualizează Xcode din App Store                                                                       |
+| `You have not agreed to the Xcode license agreements`                                                                | Licența noului Xcode nu e acceptată                            | `sudo xcodebuild -license accept`                                                                      |
+| `xcrun is not configured correctly` sau `Unable to run simctl`                                                       | Xcode nu e setat ca implicit sau nu și-a instalat componentele | `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` și `sudo xcodebuild -runFirstLaunch` |
+| Simulatorul nu pornește                                                                                              | Lipsește simulatorul iOS pentru noul Xcode                     | `xcodebuild -downloadPlatform iOS` sau **Xcode → Settings → Components**                               |
+| `pod install` eșuează                                                                                                | Pod-urile nu mai corespund cu pachetele                        | `cd ios && pod install --repo-update && cd ..`                                                         |
 
 După un update de Xcode, rulează pe rând:
 
@@ -198,11 +266,11 @@ Pașii de mai jos sunt varianta detaliată, inclusiv configurarea de la zero.
 
 Profilurile de build sunt în `eas.json`:
 
-| Profil | Ce face |
-| --- | --- |
+| Profil        | Ce face                                        |
+| ------------- | ---------------------------------------------- |
 | `development` | aplicația de dezvoltare (modificări live), APK |
-| `preview` | aplicația de test, fără server, APK |
-| `production` | pentru Google Play și App Store |
+| `preview`     | aplicația de test, fără server, APK            |
+| `production`  | pentru Google Play și App Store                |
 
 O singură dată:
 
@@ -223,12 +291,12 @@ Durează 10–20 de minute; progresul se vede și pe **expo.dev → readar-app �
 
 #### Întrebări din terminal și ce răspunzi
 
-| Întrebare | Când apare | Răspuns |
-| --- | --- | --- |
-| `You are already logged in as paolabogatu. Do you want to continue?` | `eas login` | **Yes** (dacă e contul tău) |
-| `Would you like to create a project for @paolabogatu/readar-app?` | `eas init` | **Y**: creează proiectul în contul tău Expo (privat, gratuit) și adaugă `projectId` în `app.json` |
-| `Generate a new Android Keystore?` | primul `eas build` pentru Android | **Yes**: cheia de semnare a aplicației, păstrată de Expo |
-| Întrebări despre `applicationId` / numele pachetului Android | primul `eas build` | acceptă valoarea propusă (`com.paolabogatu.readarapp`, din `app.json`) |
+| Întrebare                                                            | Când apare                        | Răspuns                                                                                           |
+| -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `You are already logged in as paolabogatu. Do you want to continue?` | `eas login`                       | **Yes** (dacă e contul tău)                                                                       |
+| `Would you like to create a project for @paolabogatu/readar-app?`    | `eas init`                        | **Y**: creează proiectul în contul tău Expo (privat, gratuit) și adaugă `projectId` în `app.json` |
+| `Generate a new Android Keystore?`                                   | primul `eas build` pentru Android | **Yes**: cheia de semnare a aplicației, păstrată de Expo                                          |
+| Întrebări despre `applicationId` / numele pachetului Android         | primul `eas build`                | acceptă valoarea propusă (`com.paolabogatu.readarapp`, din `app.json`)                            |
 
 Cheia de semnare Android e legată de aplicație pentru totdeauna: cu ea se publică toate update-urile în Google Play, așa că las-o la Expo și nu o regenera.
 
@@ -275,6 +343,50 @@ De aici, orice modificare în cod apare imediat pe telefon. Scutură telefonul (
 - Un development build pentru iPhone prin EAS cere cont Apple Developer (99 $ / an).
 - Expo Go merge doar cu același cont Expo în terminal și în aplicație, deci nu e potrivit pentru a arăta aplicația altcuiva; pentru asta folosește build-ul `preview`.
 
+## Autentificare (login)
+
+Cum funcționează în aplicație:
+
+| Ce                                                                       | Unde                                                          |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Wrapper-ul peste toată aplicația (`AuthProvider`, `useAuth()`)           | `src/context/auth-context.tsx`                                |
+| Rutele protejate (logat → Home; nelogat → bun venit / „Bine ai revenit”) | `src/app/_layout.tsx` (`Stack.Protected`)                     |
+| Mesajele de eroare în română                                             | `src/utils/auth-errors.ts`                                    |
+| Contul cu email se creează                                               | ecranul „Alege o parolă secretă” (`secret-password-page.tsx`) |
+| Login cu email                                                           | „Bine ai revenit” (`welcome-back-page.tsx`)                   |
+| Login cu Google                                                          | „Cum vrei să intri?” → Cu Google (`how-to-sign-in-page.tsx`)  |
+| Ieșire din cont                                                          | Home → „Ieși din cont”                                        |
+
+Prenumele și genurile se salvează pe cont, în `user_metadata` (`name`, `genres`).
+
+```tsx
+import { useAuth } from '@/context/auth-context';
+
+const { session, user, signInWithEmail, signInWithGoogle, signOut } = useAuth();
+```
+
+**Login-ul cu Google are nevoie de build nativ** (nu merge în Expo Go). După `npm install`:
+
+```bash
+npx expo prebuild --clean   # o dată, ca să intre configurarea Google în proiectul iOS
+npx expo run:ios
+```
+
+**Confirmarea emailului:** Supabase cere implicit confirmarea emailului la cont nou. Atunci, la final, aplicația spune „Ți-am trimis un email” și butonul duce la „Bine ai revenit”. Ca să testezi mai repede, poți opri confirmarea din Supabase → **Authentication → Sign In / Providers → Email → Confirm email**.
+
+**Apple:** apare „În curând” până avem cont de Apple Developer plătit.
+
+## Scanare
+
+Floarea de pe Acasă deschide camera: fotografiezi o pagină (sau alegi o poză din galerie, sau scrii un rând) și Readar găsește cartea.
+Recunoașterea se face în funcția Supabase `identify-book` (Google Vision + Google Books).
+Pașii de configurare (tabele, chei, publicarea funcției): `docs/configurare.md` → **Scanare**.
+
+```bash
+# după ce schimbi ceva în funcție
+npx supabase functions deploy identify-book --project-ref <ID-ul proiectului>
+```
+
 ## Splash screen
 
 Splash-ul animat e în `src/components/readar-splash.tsx` și repetă preloader-ul de pe readar-site: fundal indigo, petalele care se rotesc și apar pe rând, colțul de pagină care se îndoaie, „Readar”, リーダー și bara „Se pregătește raftul tău”. Se afișează din `src/app/_layout.tsx`, după ce se încarcă fonturile.
@@ -284,11 +396,11 @@ Ca să-l revezi, reîncarcă aplicația (`r` în terminal). În Expo Go apare î
 Momentele animației (în milisecunde) sunt în `useEffect`, în `readar-splash.tsx`:
 
 ```ts
-turn.value = withTiming(0, { duration: 1300, easing: turnEase });          // rotirea petalelor
-fold.value = withDelay(1150, withTiming(1, { duration: 450 }));           // colțul îndoit
-wordmark.value = withDelay(1350, withTiming(1, { duration: 600 }));       // „Readar”
-fill.value = withDelay(1650, withTiming(1, { duration: 1450 }));          // bara de încărcare
-exit.value = withDelay(3100, withTiming(0, { duration: 900 }));           // dispariția
+turn.value = withTiming(0, { duration: 1300, easing: turnEase }); // rotirea petalelor
+fold.value = withDelay(1150, withTiming(1, { duration: 450 })); // colțul îndoit
+wordmark.value = withDelay(1350, withTiming(1, { duration: 600 })); // „Readar”
+fill.value = withDelay(1650, withTiming(1, { duration: 1450 })); // bara de încărcare
+exit.value = withDelay(3100, withTiming(0, { duration: 900 })); // dispariția
 ```
 
 Ca să fie mai scurt, micșorează valorile din `withDelay` și `duration`. Dacă telefonul are „Reduce Motion” activat, splash-ul doar apare și dispare, fără animație.

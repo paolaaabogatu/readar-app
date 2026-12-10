@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
 
 import { Lockup } from '@/components/brand/lockup';
+import { useThemeColors } from '@/theme/colors';
 
 import { ProgressLine } from './progress-line';
 import { StepCounter } from './step-counter';
@@ -18,6 +20,8 @@ type Props = {
 
 /** Bara de sus din v8: înapoi în stânga, logo-ul centrat, contorul de pași în dreapta, linia de progres dedesubt. */
 export function TopBar({ back = true, onBack, step, total }: Props) {
+  const c = useThemeColors();
+  const { t } = useTranslation();
   const hasSteps = step != null && total != null;
 
   return (
@@ -27,11 +31,17 @@ export function TopBar({ back = true, onBack, step, total }: Props) {
           {back && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Înapoi"
+              accessibilityLabel={t('common.back')}
               className="h-12 w-12 items-center justify-center"
               onPress={onBack ?? (() => router.back())}>
               <Svg width={20} height={20} viewBox="0 0 20 20" fill="none">
-                <Path d="M12.5 4l-6 6 6 6" stroke="#0b2a52" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+                <Path
+                  d="M12.5 4l-6 6 6 6"
+                  stroke={c.ink}
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </Svg>
             </Pressable>
           )}

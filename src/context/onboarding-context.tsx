@@ -7,6 +7,8 @@ type OnboardingState = {
   method: SignInMethod;
   email: string;
   genres: string[];
+  /** Contul e creat, dar Supabase așteaptă confirmarea emailului. */
+  needsConfirmation: boolean;
 };
 
 type OnboardingContextValue = OnboardingState & {
@@ -17,7 +19,13 @@ const OnboardingContext = createContext<OnboardingContextValue | null>(null);
 
 /** Ține minte ce alege utilizatorul pe parcursul onboarding-ului (nume, metodă, genuri). */
 export function OnboardingProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<OnboardingState>({ name: '', method: 'email', email: '', genres: [] });
+  const [state, setState] = useState<OnboardingState>({
+    name: '',
+    method: 'email',
+    email: '',
+    genres: [],
+    needsConfirmation: false,
+  });
 
   return (
     <OnboardingContext.Provider value={{ ...state, update: (patch) => setState((s) => ({ ...s, ...patch })) }}>

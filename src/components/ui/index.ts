@@ -15,3 +15,4 @@ export { Label } from './label';
 export { Pill } from './pill';
 export { Screen } from './screen';
 export { TextLink } from './text-link';
+export { FormError } from './form-error';

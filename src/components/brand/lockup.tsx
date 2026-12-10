@@ -1,6 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { ReadarMark } from '@/components/readar/readar-mark';
+import { useThemeColors } from '@/theme/colors';
 
 type Props = {
   /** Mărimea simbolului; numele se scalează odată cu el. Implicit 30. */
@@ -12,7 +13,8 @@ type Props = {
 
 /** Logo-ul orizontal: simbolul și numele Readar. */
 export function Lockup({ size = 30, tone = 'ink', className }: Props) {
-  const color = tone === 'ink' ? '#0b2a52' : '#f4ede8';
+  const c = useThemeColors();
+  const color = tone === 'ink' ? c.ink : c.onBrand;
 
   return (
     <View

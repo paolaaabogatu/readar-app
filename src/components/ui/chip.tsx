@@ -17,9 +17,9 @@ export function Chip({ label, selected = false, disabled, ...rest }: ChipProps) 
       {({ pressed }) => (
         <View
           className={`h-[46px] justify-center rounded-full border px-[18px] ${
-            selected ? 'border-indigo bg-indigo' : pressed ? 'border-ink bg-paper-raised' : 'border-ink-muted bg-transparent'
+            selected ? 'border-ink bg-ink' : pressed ? 'border-ink bg-paper-raised' : 'border-ink-muted bg-transparent'
           } ${disabled ? 'opacity-40' : ''}`}>
-          <Text className={`font-sans text-[14px] ${selected ? 'text-on-brand' : 'text-ink'}`}>{label}</Text>
+          <Text className={`font-sans text-[14px] ${selected ? 'text-paper' : 'text-ink'}`}>{label}</Text>
         </View>
       )}
     </Pressable>
@@ -27,21 +27,24 @@ export function Chip({ label, selected = false, disabled, ...rest }: ChipProps) 
 }
 
 type GroupProps = {
+  /** Valorile salvate (de exemplu id-uri: 'adventure'). */
   options: string[];
+  /** Textul afișat pentru fiecare valoare (de exemplu tradus). Implicit, valoarea însăși. */
+  getLabel?: (option: string) => string;
   value: string[];
   onChange: (value: string[]) => void;
   className?: string;
 };
 
 /** Grup de etichete cu selecție multiplă. */
-export function ChipGroup({ options, value, onChange, className }: GroupProps) {
+export function ChipGroup({ options, getLabel = (o) => o, value, onChange, className }: GroupProps) {
   const toggle = (option: string) =>
     onChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
 
   return (
     <View className={`flex-row flex-wrap gap-2 ${className ?? ''}`}>
       {options.map((option) => (
-        <Chip key={option} label={option} selected={value.includes(option)} onPress={() => toggle(option)} />
+        <Chip key={option} label={getLabel(option)} selected={value.includes(option)} onPress={() => toggle(option)} />
       ))}
     </View>
   );

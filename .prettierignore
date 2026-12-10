@@ -1,0 +1,13 @@
+# Generate automat sau native: nu le formatăm
+node_modules/
+ios/
+android/
+.expo/
+dist/
+web-build/
+package-lock.json
+expo-env.d.ts
+*.tsbuildinfo
+
+# Șabloanele de email au formatul lor (tabele pentru clienții de email)
+docs/email-templates/
